@@ -1,0 +1,15 @@
+{
+  "name": "gbrosgames-plugins",
+  "description": "GbrosGames plugins for Claude Code.",
+  "owner": {
+    "name": "GbrosGames"
+  },
+  "plugins": [
+    {
+      "name": "prompt-kit",
+      "source": "./plugins/prompt-kit",
+      "description": "Four skills for improving prompts, reframing tasks, and coordinating multi-disciplinary reviews.",
+      "category": "productivity"
+    }
+  ]
+}

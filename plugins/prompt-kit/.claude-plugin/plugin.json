@@ -1,0 +1,7 @@
+{
+  "name": "prompt-kit",
+  "version": "1.0.0",
+  "description": "Prompt-improvement toolkit in one plugin. improve picks the right technique; enhance deepens execution (primary material, real methods, hard targets, verification); raise-altitude reframes a task around its outcome as a 3-rung ladder; assemble-crew runs several disciplines plus a red team and merges the result.",
+  "author": { "name": "Bart Grech" },
+  "keywords": ["prompt", "prompt-engineering", "enhance", "reframe", "red-team"]
+}
