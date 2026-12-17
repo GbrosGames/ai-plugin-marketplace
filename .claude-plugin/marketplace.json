@@ -10,6 +10,12 @@
       "source": "./plugins/prompt-kit",
       "description": "Four skills for improving prompts, reframing tasks, and coordinating multi-disciplinary reviews.",
       "category": "productivity"
+    },
+    {
+      "name": "promo-kit",
+      "source": "./plugins/promo-kit",
+      "description": "Nine skills for planning, editing and reviewing product promos.",
+      "category": "productivity"
     }
   ]
 }

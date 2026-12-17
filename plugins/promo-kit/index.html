@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promo Kit · Review</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16191c;color:#f6f5ee;font:16px/1.5 system-ui}
+header,main{max-width:1260px;margin:auto;padding:20px 3%}
+header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid #45484b}strong{font-size:21px;margin-right:auto}
+button,input,textarea,select{background:#272c30;color:inherit;border:1px solid #555c60;padding:9px 12px;border-radius:5px;font:inherit;min-width:0}
+button,select{cursor:pointer}button:hover{border-color:#e5ff83}button[aria-pressed=true],#play{background:#d7f976;color:#141813}
+main{display:grid;grid-template-columns: minmax(205px,25%) 1fr;gap:26px}
+section,aside{min-width:0}nav{max-height:65vh;overflow:auto}nav button{display:block;width:100%;text-align:left;margin-bottom:6px;overflow-wrap:anywhere}
+small,label,output,p{color:#bdc6ce;font-size:14px}p{margin:0 0 12px;overflow-wrap:anywhere}
+#stage{aspect-ratio:16/9;background:#080a0b;display:grid;place-items:center;overflow:hidden;margin:12px 0;position:relative}
+#stage>*{position:absolute;width:100%;height:100%;object-fit:contain}
+#stage audio{height:60px}#stage div{display:grid;place-items:center;font:bold clamp(24px,4vw,70px)/1.05 system-ui;letter-spacing:-.05em;text-align:center;padding:5%;overflow-wrap:anywhere}
+label{flex:1;min-width:94px}input,textarea,select{display:block;width:100%;color:#fff;font-size:16px}
+textarea{resize:vertical}.row{margin:10px 0}#status{color:#d7f976}h2{font-size:15px;font-weight:500;color:#bdc6ce}
+@media(max-width:720px){main{display:block}nav{max-height:140px}header{padding:10px}strong{width:100%}}
+</style>
+<header><strong id="project">Promo Kit</strong><output id="status"></output>
+<button id="save">Save</button><button id="load">Import</button><input hidden type="file" id="file" accept=".json" style="display:none">
+<button id="export">Export JSON</button></header>
+<main><aside><h2 id="count"></h2><nav></nav>
+<div class="row"><button id="up">↑ Earlier</button><button id="down">↓ Later</button></div>
+<p id="info"></p></aside>
+<section><div class="row"><button id="play">Play sequence</button><button id="trim">Play trim</button><button id="full">Full source</button><button id="stop">Stop</button></div>
+<div id="stage"></div>
+<input id="seek" type="range" aria-label="Source frame" min="0" max="1" value="0">
+<output id="clock"></output>
+<p id="caption"></p><p id="warnings" role="alert"></p>
+<div class="row"><button id="audio">Preview sound</button><button id="card">Card size</button></div>
+<div class="row" id="choices"></div>
+<div class="row"><label>Copy<input id="copy"></label><label>Style<input id="style" list="styles"></label><datalist id="styles"><option>ink</option><option>paper</option></datalist>
+<label>Crop<select id="crop"><option>contain</option><option>cover</option></select></label></div>
+<div class="row"><label>Start<input id="startFrame" type="number" min="0"></label>
+<label>Source in<input id="inFrame" type="number" min="0"></label><label>Out (excl.)<input id="outFrame" type="number" min="1"></label>
+<label>Speed<input id="speed"></label></div>
+<label>Decision notes<textarea rows="2" id="notes"></textarea></label>
+</section></main>
+<script type="module" src="/app.js"></script></html>

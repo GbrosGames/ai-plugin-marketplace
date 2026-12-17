@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "hook",
+      "copy": "Find the signal",
+      "motion": "stamp",
+      "style": "ink",
+      "startFrame": 0,
+      "inFrame": 0,
+      "outFrame": 48,
+      "speed": "1/1",
+      "choices": [
+        {
+          "motion": "stamp"
+        },
+        {
+          "motion": "wipe"
+        },
+        {
+          "motion": "rise"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "copy": "Isolate one track",
+      "motion": "stamp",
+      "style": "ink",
+      "startFrame": 48,
+      "inFrame": 0,
+      "outFrame": 48,
+      "speed": "1/1",
+      "choices": [
+        {
+          "motion": "stamp"
+        },
+        {
+          "motion": "wipe"
+        },
+        {
+          "motion": "rise"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "copy": "Keep the take",
+      "motion": "stamp",
+      "style": "ink",
+      "startFrame": 96,
+      "inFrame": 0,
+      "outFrame": 48,
+      "speed": "1/1",
+      "choices": [
+        {
+          "motion": "stamp"
+        },
+        {
+          "motion": "wipe"
+        },
+        {
+          "motion": "rise"
+        }
+      ]
+    }
+  ]
+}

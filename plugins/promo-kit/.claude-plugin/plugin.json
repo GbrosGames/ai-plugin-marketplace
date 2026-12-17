@@ -1,0 +1,14 @@
+{
+  "name": "promo-kit",
+  "version": "1.0.0",
+  "description": "Nine skills for product pitches, storyboard editing, Remotion handoffs, sound, render review and channel delivery.",
+  "author": {
+    "name": "Bart Grech"
+  },
+  "keywords": [
+    "promo",
+    "storyboard",
+    "remotion",
+    "audio"
+  ]
+}

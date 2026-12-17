@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "revision": "demo",
+  "sounds": [],
+  "motions": [
+    {
+      "id": "stamp",
+      "fps": "24/1",
+      "frames": 48
+    },
+    {
+      "id": "wipe",
+      "fps": "24/1",
+      "frames": 48
+    },
+    {
+      "id": "rise",
+      "fps": "24/1",
+      "frames": 48
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "fixture": true,
+  "project": "Relay",
+  "fps": "24/1",
+  "sampleRate": 48000,
+  "designSystem": "ink",
+  "assets": "assets.json",
+  "catalog": "catalog.json",
+  "sequence": "sequence.json"
+}
