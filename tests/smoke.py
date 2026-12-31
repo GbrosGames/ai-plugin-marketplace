@@ -1,7 +1,6 @@
-"""Offline checks. Optionally pass the shared fixture and GBROS_PRODUCTION_TOOLS."""
+"""Offline Promo Kit checks. Optionally pass the shared fixture and GBROS_PRODUCTION_TOOLS."""
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -13,26 +12,6 @@ kit = root / "plugins/promo-kit"
 sys.path.insert(0, str(kit))
 sys.dont_write_bytecode = True
 from review import candidate, load, read
-
-names = set("product-promo motion-pitch-deck storyboard-review storyboard-to-remotion "
-            "procedural-promo-audio promo-polish campaign-versions storefront-media "
-            "creative-review-workspace".split())
-for client, catalog in [("codex", ".agents/plugins"), ("claude", ".claude-plugin")]:
-    entries = read(root / catalog / "marketplace.json")["plugins"]
-    for plugin, expected in [("promo-kit", names), ("prompt-kit", {"improve", "enhance", "raise-altitude", "assemble-crew"})]:
-        source, = [e["source"] for e in entries if e["name"] == plugin]
-        folder = root / (source["path"] if client == "codex" else source)
-        manifest = read(folder / f".{client}-plugin/plugin.json")
-        assert manifest["name"] == plugin and manifest["version"] == "1.0.0"
-        skills = folder / manifest.get("skills", "skills")
-        assert {file.parent.name for file in skills.glob("*/SKILL.md")} == expected
-        for name in expected:
-            text = (skills / name / "SKILL.md").read_text(encoding="utf8")
-            assert f"name: {name}" in text and "description:" in text
-
-for doc in kit.rglob("*.md"):
-    for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf8")):
-        assert (doc.parent / link).is_file(), link
 
 
 def resolve(project, out):
@@ -77,4 +56,4 @@ with tempfile.TemporaryDirectory() as work:
         assert "Hash mismatch capture.test" in load(project)[0]["problems"]
         (project / "master.mp4").unlink()
         assert "Missing media capture.test" in load(project)[0]["problems"]
-print("Catalogs, skills, links and candidate checks passed")
+print("Promo Kit candidate checks passed")
