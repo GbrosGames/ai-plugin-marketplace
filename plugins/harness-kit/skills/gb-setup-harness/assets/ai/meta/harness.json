@@ -1,0 +1,9 @@
+{
+  "agents": ["claude", "codex", "copilot", "antigravity"],
+  "instructionSource": "AGENTS.md",
+  "instructionCopies": [".github/copilot-instructions.md"],
+  "skillSource": ".agents/skills",
+  "skillCopies": [".claude/skills"],
+  "codexInstructionLimitBytes": 131072,
+  "tools": []
+}

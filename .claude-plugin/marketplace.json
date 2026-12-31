@@ -16,6 +16,18 @@
       "source": "./plugins/promo-kit",
       "description": "Nine skills for planning, editing and reviewing product promos.",
       "category": "productivity"
+    },
+    {
+      "name": "harness-kit",
+      "source": "./plugins/harness-kit",
+      "description": "Six skills that set up one AI harness for every agent tool, document the repository, keep it in step, and check machines and finished work.",
+      "category": "productivity"
+    },
+    {
+      "name": "csharp-kit",
+      "source": "./plugins/csharp-kit",
+      "description": "Two skills for one C# standard across .NET and Unity projects: write to it, and review changes against it.",
+      "category": "productivity"
     }
   ]
 }

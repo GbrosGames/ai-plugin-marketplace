@@ -89,6 +89,45 @@ In an interactive session, you can also use `/plugin marketplace add GbrosGames/
 | `raise-altitude` | Reframes a task as a ladder from deliverable to decision to durable process. |
 | `assemble-crew` | Coordinates several disciplines and a red team, or produces a copy-ready prompt when subagents are unavailable. |
 
+## Harness Kit 1.0.0
+
+One AI harness for every agent tool: `AGENTS.md` and `.agents/skills` are the source, and the files that Claude Code and Copilot need are generated from them.
+
+```sh
+codex plugin marketplace add GbrosGames/ai-plugin-marketplace
+codex plugin add harness-kit@gbrosgames-plugins
+
+claude plugin marketplace add GbrosGames/ai-plugin-marketplace
+claude plugin install harness-kit@gbrosgames-plugins
+```
+
+Open a repository and say “Set up our agent harness here”. The skill then pins the other skills in that repository, so everybody works with the same version. Turn the plugin off there afterwards: `claude plugin disable harness-kit --scope local`.
+
+| Skill | What it does |
+| --- | --- |
+| `gb-setup-harness` | Creates `AGENTS.md`, `.ai/`, shared skills and settings, or moves existing files into that layout after approval. |
+| `gb-document-repository` | Writes core, architecture, development and API notes from the real code. |
+| `gb-sync-harness` | Finds copies, paths and external skills that drifted, and fixes them without overwriting edits. |
+| `gb-check-setup` | Tells a developer whether their machine is ready, with a fix for each gap. |
+| `gb-verify-handoff` | Runs the repository's own checks and reports what passed, failed or did not run. |
+| `gb-commit` | Commits in the repository's own style, split by change. Runs only when invoked. |
+
+Its two scripts need Node.js 18+ and Git, and also run in a terminal or CI. Test them with `node --test tests/harness.test.mjs`.
+
+## C# Kit 1.0.0
+
+```sh
+codex plugin add csharp-kit@gbrosgames-plugins
+claude plugin install csharp-kit@gbrosgames-plugins
+```
+
+| Skill | What it does |
+| --- | --- |
+| `gb-csharp-standards` | Writes C# to one standard in .NET and Unity projects, and can add an `.editorconfig` for it. |
+| `gb-review-csharp` | Reviews changes against the standard by file, line and rule. Changes nothing. |
+
+A repository records only its additions and exceptions in `.ai/core/coding-standards.md`.
+
 ## Maintain the marketplace
 
 [AGENTS.md](AGENTS.md) has the rules for adding, changing and releasing a plugin. Codex and Claude Code both load it when you work in this repository.
