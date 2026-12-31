@@ -1,0 +1,16 @@
+{
+  "name": "harness-kit",
+  "version": "1.0.0",
+  "description": "One shared AI harness for every agent tool: set up AGENTS.md and the .ai knowledge folders, document the repository, keep instructions and skills in step, check a developer's machine, verify work before handover, and commit in the repository's own style.",
+  "author": {
+    "name": "Bart Grech"
+  },
+  "keywords": [
+    "agents-md",
+    "harness",
+    "skills",
+    "codex",
+    "claude-code",
+    "onboarding"
+  ]
+}

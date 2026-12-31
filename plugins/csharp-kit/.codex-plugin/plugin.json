@@ -1,0 +1,23 @@
+{
+  "name": "csharp-kit",
+  "version": "1.0.0",
+  "description": "Shared C# standards for .NET and Unity projects: write code to one set of rules, add an .editorconfig that enforces part of them, and review changes by file, line and rule.",
+  "author": {
+    "name": "Bart Grech"
+  },
+  "keywords": [
+    "csharp",
+    "dotnet",
+    "unity",
+    "coding-standards",
+    "code-review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "C# Kit",
+    "shortDescription": "One C# standard for every project",
+    "longDescription": "Write C# to one set of rules in .NET and Unity projects, enforce part of it with an .editorconfig, and review changes against it.",
+    "developerName": "Bart Grech",
+    "category": "Productivity"
+  }
+}
