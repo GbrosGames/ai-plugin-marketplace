@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 assert os.environ["CODEX_HOME"]
 proc = subprocess.Popen([sys.argv[1], "app-server"], stdin=subprocess.PIPE,
@@ -22,10 +23,12 @@ def request(number, method, params):
 try:
     request(1, "initialize", {"clientInfo": {"name": "check", "version": "1"}})
     data = request(2, "skills/list", {"forceReload": True})["data"][0]
-    for plugin, count in [("promo-kit", 9), ("prompt-kit", 4)]:
-        names = [s["name"] for s in data["skills"] if plugin in s["path"] and s["enabled"]]
-        print(plugin, names)
-        assert len(names) == count, data.get("errors")
+    for folder in sorted((Path(__file__).resolve().parents[1] / "plugins").iterdir()):
+        expected = {path.parent.name for path in folder.glob("skills/*/SKILL.md")}
+        found = {Path(s["path"]).parent.name for s in data["skills"]
+                 if folder.name in Path(s["path"]).parts and s["enabled"]}
+        print(folder.name, sorted(found))
+        assert found == expected, data.get("errors")
 finally:
     proc.stdin.close()
     proc.wait(timeout=10)

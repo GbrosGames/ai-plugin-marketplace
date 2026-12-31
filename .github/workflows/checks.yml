@@ -1,0 +1,35 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # The version check compares with an earlier commit.
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+      - name: Catalogs, manifests, skills and versions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python tests/catalog.py --base "$BASE"
+      - name: Promo Kit
+        run: |
+          python tests/smoke.py
+          python tests/gates.py
+      - name: Claude plugin validation
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.358
+          claude plugin validate --strict .
+          for plugin in plugins/*/; do claude plugin validate --strict "$plugin"; done
